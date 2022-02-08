@@ -5,22 +5,24 @@ These models have been confirmed to work with this plugin:
 These models are supported by the `ecovacs-deebot` client so should work with this plugin:
 
 * Deebot 900/901
-* Deebot Ozmo 920
-* Deebot Ozmo 930
-* Deebot Ozmo 950
+* Deebot OZMO 930
+* Deebot OZMO 920/950
 
 These models should work properly or at least partially with the `ecovacs-deebot` client:
 
 * Deebot Slim 2
+* Deebot N79 series
 * Deebot M88
+* Deebot 500
 * Deebot 600/601/605
-* Deebot 710/711/711S
-* Deebot Ozmo 610
-* Deebot Ozmo 900/905
-* Deebot Ozmo T5
-* Deebot Ozmo T8 Series
-* Deebot Ozmo Slim 10
+* Deebot 710/711
+* Deebot OZMO 610
+* Deebot OZMO 900/905
+* Deebot OZMO Slim 10/11
+* Deebot U2 series
 * Deebot N3 MAX
 * Deebot N7
-* Deebot N8 Series
-* Deebot U2 Series
+* Deebot N8 series
+* Deebot OZMO T5
+* Deebot (OZMO) T8 series
+* Deebot T9 series
