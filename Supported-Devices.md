@@ -1,14 +1,15 @@
 These models have been confirmed to work with this plugin:
+
 * Deebot N79 Series
 * Deebot 907
 
-These models are supported by the `ecovacs-deebot` client so should work with this plugin:
+These models are supported by the [ecovacs-deebot.js](https://github.com/mrbungle64/ecovacs-deebot.js) library so should work with this plugin:
 
 * Deebot 900/901
 * Deebot OZMO 930
 * Deebot OZMO 920/950
 
-These models should work properly or at least partially with the `ecovacs-deebot` client:
+These models should work properly or at least partially with the [ecovacs-deebot.js](https://github.com/mrbungle64/ecovacs-deebot.js) library:
 
 * Deebot Slim 2
 * Deebot N79 series
