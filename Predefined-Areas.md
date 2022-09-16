@@ -1,4 +1,4 @@
-## Setting up Custom Areas
+## Setting up Predefined Areas
 
 This functionality requires the following prerequisites:
 
@@ -14,7 +14,7 @@ This functionality requires the following prerequisites:
 
 ### Obtain Spot Area IDs
 
-The 'Spot Area IDs' are numbers which ECOVACS uses to determine a specific area on the map. These can be obtained by putting the plugin in debug mode and inspecting the logs. You should see log entries such as:
+The 'Spot Area IDs' are numbers which ECOVACS uses to determine a specific area (usually related to a single room) on the map. These can be obtained by putting the plugin in debug mode and inspecting the logs. You should see log entries such as:
 
 ```log
 [Deebot] [Device] MapSpotAreaInfo: {"mapID":"125160527","mapSpotAreaID":"13","mapSpotAreaName":"Bedroom","mapSpotAreaConnections":"12,8,","mapSpotAreaBoundaries":"875,2875;875,4825;...","mapSpotAreaSubType":"1"}.
@@ -30,15 +30,36 @@ In this example we have:
 
 ### Configure Spot Areas
 
-Use these numbers in the configuration to create the areas for the plugin to use, for example:
+Use these IDs in the configuration to create the predefined areas for the plugin to use, for example:
 
-![Example config](https://user-images.githubusercontent.com/43026681/126316967-acb601a6-8888-4803-ad50-e7d2c398de12.png)
+![Example config](https://user-images.githubusercontent.com/99549048/190644896-827940f2-483d-42ce-9cb3-67596023202a.png)
 
 Here,
 
-* Custom Area 1 relates to the Bedroom (with Spot Area ID 13)
-* Custom Area 2 relates to the Kitchen (with Spot Area ID 11)
-* Custom Area 3 relates to both the Kitchen and the Hall (with Spot Area IDs 4 and 11)
+* Predefined Area 1 relates to the Bedroom (with Spot Area ID 13)
+* Predefined Area 2 relates to the Kitchen (with Spot Area ID 11)
+* Predefined Area 3 relates to both the Kitchen and the Hall (with Spot Area IDs 4 and 11)
+
+
+### Obtain Custom Area Coordinates
+
+'Custom Area Coordinates' describe a custom area on the map. Use this predefined area type to clean only part of the room or rooms, that have not been recognized as separate rooms when the map was created initially (and you can't adjust it). The coordinates can be obtained by putting the plugin in debug mode, triggering a specific custom area cleaning and inspecting the logs. You should see log entries such as:
+
+```log
+[Deebot] [Device] CurrentCustomAreaValues: "-7380.000000,3884.000000,-842.000000,-2017.000000".
+```
+
+In this example the custom area described by the coordinates `-7380,3884,-842,-2017` is cleaned.
+
+### Configure Custom Areas
+
+Use these coordinates in the configuration to create the predefined areas for the plugin to use, for example:
+
+![Example config](https://user-images.githubusercontent.com/99549048/190643917-0732b770-9e2e-4a2c-9ca1-c90878227fec.png)
+
+Here,
+
+* Predefined Area 1 relates to the Living Room (with the coordinates `-7380,3884,-842,-2017à)
 
 ### Control Using Eve App
 
@@ -46,6 +67,6 @@ Once the plugin has restarted (after editing the configuration), an extra button
 
 In the example on this page, setting this value to `3` would command the device to clean the Kitchen and the Hall.
 
-![Eve app example](https://user-images.githubusercontent.com/43026681/126317871-e2c974ad-3a44-49f3-8bbe-33170c8ba286.jpeg)
+![Eve app example](https://user-images.githubusercontent.com/99549048/190645186-20229ea0-6198-4f4d-a095-763f1dcd2cbd.jpeg)
 
 You can use the Eve app to create scenes to set this value and these scenes will appear in the Home app.
