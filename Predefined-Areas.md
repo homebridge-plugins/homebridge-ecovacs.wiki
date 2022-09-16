@@ -59,7 +59,7 @@ Use these coordinates in the configuration to create the predefined areas for th
 
 Here,
 
-* Predefined Area 1 relates to the Living Room (with the coordinates `-7380,3884,-842,-2017à)
+* Predefined Area 1 relates to the Living Room (with the coordinates `-7380,3884,-842,-2017`)
 
 ### Control Using Eve App
 
