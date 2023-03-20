@@ -7,7 +7,7 @@
 **Features**
 * [[Supported Devices]]
 * [[Speed Control]]
-* [[Custom Areas]]
+* [[Predefined Areas]]
 
 **Help/About**
 * [[Common Errors]]
