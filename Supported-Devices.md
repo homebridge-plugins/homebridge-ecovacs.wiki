@@ -27,3 +27,4 @@ These models should work properly or at least partially with the [ecovacs-deebot
 * Deebot OZMO T5
 * Deebot (OZMO) T8 series
 * Deebot T9 series
+* Deebot X1 series
