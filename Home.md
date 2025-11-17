@@ -1,9 +1,9 @@
 <p align="center">
-   <a href="https://github.com/bwp91/homebridge-deebot"><img alt="homebridge-deebot" src="https://user-images.githubusercontent.com/43026681/101321841-f0eb5280-385d-11eb-8dd4-f57113f6e078.png" width="600px"></a>
+   <a href="https://github.com/bwp91/homebridge-deebot"><img alt="homebridge-ecovacs" src="https://user-images.githubusercontent.com/43026681/101321841-f0eb5280-385d-11eb-8dd4-f57113f6e078.png" width="600px"></a>
 </p>
 <span align="center">
   
-# homebridge-deebot
+# homebridge-ecovacs
 
 Homebridge plugin to integrate ECOVACS Deebot or Yeedi devices into HomeKit
 
