@@ -2,30 +2,32 @@ Here are some of the common errors you may experience with the plugin and how to
 
 ## Installation/Update Warnings
 
-When installing or updating the plugin, you may see entries like this:
+When installing or updating the plugin, you may see deprecation warnings like this:
 
 ```bash
 npm WARN deprecated node-xmpp-client@3.2.0: this package is deprecated please use https://www.npmjs.com/package/@xmpp/client
-npm WARN deprecated node-pre-gyp@0.15.0: Please upgrade to @mapbox/node-pre-gyp: the non-scoped node-pre-gyp package is deprecated and only the @mapbox scoped package will recieve updates in the future
 npm WARN deprecated node-xmpp-core@5.0.9: this package is deprecated please use https://github.com/xmppjs/xmpp.js
 npm WARN deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
-npm WARN deprecated node-xmpp-tls-connect@1.0.1: this package is deprecated please use https://github.com/xmppjs/xmpp.js
-npm WARN deprecated har-validator@5.1.5: this library is no longer supported
 ```
 
-or warnings about `canvas`:
+These come from the underlying Ecovacs library, which still uses some older packages for talking to older Deebot models. They can be safely ignored - the plugin will still install and function correctly.
 
-```bash
-node-pre-gyp ERR! command "/usr/local/bin/node" "/home/pi/deebot/node_modules/.bin/node-pre-gyp" "install" "--fallback-to-build"
-node-pre-gyp ERR! cwd /home/pi/deebot/node_modules/canvas
-node-pre-gyp ERR! node -v v14.16.1
-node-pre-gyp ERR! node-pre-gyp -v v0.15.0
-node-pre-gyp ERR! not ok 
-Failed to execute '/usr/local/bin/node /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js configure --fallback-to-build --module=/home/pi/deebot/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/home/pi/deebot/node_modules/canvas/build/Release --napi_version=7 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v83' (1)
-npm notice created a lockfile as package-lock.json. You should commit this file.
-npm WARN optional SKIPPING OPTIONAL DEPENDENCY: canvas@2.7.0 (node_modules/canvas):
-npm WARN optional SKIPPING OPTIONAL DEPENDENCY: canvas@2.7.0 install: `node-pre-gyp install --fallback-to-build`
-npm WARN optional SKIPPING OPTIONAL DEPENDENCY: Exit status 1
-```
+## Login Errors
 
-All of these messages can be safely ignored since the plugin will still install and function correctly.
+If the plugin cannot log in:
+
+- Check your username (email) and password are correct
+- Check the **Country Code** in the plugin settings matches the country your Ecovacs account is registered in - see [[Country Codes]]
+- If you have a Yeedi account, enable the **Use Yeedi** option (`useYeedi`) instead of using Ecovacs credentials
+
+Since v8.0.1, the plugin retries the login automatically on temporary network failures, so a brief internet outage at startup should no longer disable the plugin.
+
+## Device Not Responding / Not Updating
+
+- Check the device is reachable in the Ecovacs app
+- The plugin polls each device on an interval, configurable per device with `pollInterval` (set to `0` to disable polling for models that push their own updates)
+- If a device stops updating after a Homebridge restart, try powering the Deebot fully off and on (its cloud connection can occasionally get stuck)
+
+## Getting More Information
+
+If you are reporting an issue, debug logs help a lot: enable Homebridge debug mode (Homebridge UI → Settings → Log Settings → debug level), restart, and include the relevant log lines in your [issue](https://github.com/homebridge-plugins/homebridge-ecovacs/issues/new/choose).

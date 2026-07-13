@@ -1,7 +1,7 @@
 **Setup**
 * [[Installation]]
 * [[Configuration]]
-* [Beta Version](https://github.com/homebridge/homebridge/wiki/How-to-Install-Alternate-Plugin-Versions)
+* [[Beta Version]]
 * [[Node Version]]
 
 **Features**
@@ -11,6 +11,6 @@
 
 **Help/About**
 * [[Common Errors]]
-* [Support Request](https://github.com/bwp91/homebridge-deebot/issues/new/choose)
-* [Changelog](https://github.com/bwp91/homebridge-deebot/blob/latest/CHANGELOG.md)
+* [Support Request](https://github.com/homebridge-plugins/homebridge-ecovacs/issues/new/choose)
+* [Changelog](https://github.com/homebridge-plugins/homebridge-ecovacs/blob/latest/CHANGELOG.md)
 * [About Me](https://github.com/sponsors/bwp91)

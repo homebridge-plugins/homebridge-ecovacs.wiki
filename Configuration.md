@@ -1,89 +1,53 @@
-⚠️ It is recommended (and easier) to use the Homebridge/HOOBS UI plugin settings screen to configure the plugin
+⚠️ It is recommended (and easier) to use the Homebridge UI plugin settings screen to configure the plugin. The settings screen is generated from the same source as this page, and always reflects the full, current set of options.
+
+This page is for reference and for users who edit their configuration JSON manually.
 
 ## Required Settings
-Add the following to your configuration file in the appropriate place. The following are the basic required fields.
+
+Add the following to your configuration file inside the `platforms` array.
+
 ```json
 {
-   "name": "Deebot",
-   "countryCode": "your-ecovacs-country-code",
-   "username": "your-ecovacs-username",
+   "name": "Ecovacs",
+   "username": "your-ecovacs-email",
    "password": "your-ecovacs-password",
+   "countryCode": "GB",
    "platform": "Deebot"
 }
 ```
 
-* ⚠️ The `"platform": "Deebot"` line **must not** be changed
-* You can optionally use a `base64`-encoded version of your password
-* See [[Country Codes]] for a list of allowed country codes
-* If your account is based in China you should use your ECOVACS ID for your username
+- ⚠️ The `"platform": "Deebot"` line **must not** be changed
+- Your Ecovacs (or Yeedi) account credentials are required. The `countryCode` should be the two-letter code for the country your account is registered in - see the [[Country Codes|Country-Codes]] page.
 
 ## Optional Settings
 
-<table>
-<thead>
-<th>Entry</th>
-<th>Type</th>
-<th>Default</th>
-<th>Explanation</th>
-</thead>
-<tr>
-<td><code>refreshTime</code></td>
-<td align="center"><code>integer</code></td>
-<td align="center"><code>120</code></td>
-<td>An interval (in seconds) in which your devices will refresh with ECOVACS. Must be <code>30</code> or more.</td>
-</tr>
-<tr>
-<td><code>disableDeviceLogging</code></td>
-<td align="center"><code>bool</code></td>
-<td align="center"><code>false</code></td>
-<td>Global logging setting for accessory status changes. If <code>true</code> then accessory status changes will not be logged. This can also be set per accessory later in the config.</td>
-</tr>
-<tr>
-<td><code>debug</code></td>
-<td align="center"><code>bool</code></td>
-<td align="center"><code>false</code></td>
-<td>Global logging setting for the plugin. If <code>true</code> then debug information will be added to the log. This can also be set per accessory later in the config.</td>
-</tr>
-<tr>
-<td><code>disablePlugin</code></td>
-<td align="center"><code>bool</code></td>
-<td align="center"><code>false</code></td>
-<td>If <code>true</code>, the plugin will remove all accessories and not load the plugin on restart.</td>
-</tr>
-<tr>
-<td><code>devices</code></td>
-<td align="center"><code>array</code></td>
-<td align="center"><code>[]</code></td>
-<td>
+| Setting | Type | Default | Explanation |
+| --- | :---: | :---: | --- |
+| `useYeedi` | `boolean` | - | Enable this for Yeedi login instead of Ecovacs. |
+| `disableDeviceLogging` | `boolean` | - | Global logging setting for accessory status changes. If true then accessory status changes will not be logged. |
 
-An array of objects to define custom options for your Deebot devices.
-* `label` - This setting has no effect except to help identify this device
-* `deviceId` - Deebot Device ID. This can be found by restarting Homebridge and inspecting the log line with 'initialised with id %%%'
-* `ignoreDevice` - If <code>true</code>, this accessory will be removed and ignored from HomeKit
-* `hideMotionSensor` - If <code>true</code>, the motion sensor for device alerts will be hidden
-* `motionDuration` - The length of time (in seconds) that the motion detector will be activated if your Deebot sends a message or needs help. The message is viewable in the log. Must be <code>1</code> or more
-* `lowBattThreshold` - The battery percentage at which the plugin should display a low battery status. Leave blank to match the Deebot default of 15%. Must be <code>1</code> or more
-* `showMotionLowBatt` - If <code>true</code>, the motion sensor will activate when the Deebot's battery reaches the low battery threshold
-* `showBattHumidity` - If <code>true</code>, a humidity sensor showing the battery percentage will be shown
-* `overrideLogging` - Override global logging setting for this device. Can be `default` (follows global setting), `standard` for standard logging, `debug` for debug logging or `disable` to disable accessory logging
+## Device Settings
 
-Example:
+These sections are arrays: each entry is an object defining custom options for one device (or one group of settings). In the Homebridge UI these appear as their own sections in the plugin settings.
 
-```json
-"devices": [
-   {
-      "deviceId": "E2000000000000000000",
-      "label": "Hoover Device",
-      "hideMotionSensor": false,
-      "motionDuration": 120,
-      "lowBattThreshold": 20,
-      "showMotionLowBatt": false,
-      "showBattHumidity": true,
-      "overrideLogging": "default"
-   }
-]
-```
+### Device Settings (`devices`)
 
-</td>
-</tr>
-</table>
+Optional settings for your devices.
+
+| Setting | Type | Default | Explanation |
+| --- | :---: | :---: | --- |
+| `label` | `string` | - | This setting has no effect except to help identify this device. |
+| `deviceId` | `string` | - | Ecovacs Device ID of the device these settings apply to, can be of format E2000000000000000000 or 11111111-aaaa-bbbb-2222-cccccccccccc. |
+| `ignoreDevice` | `boolean` | - | If true, this accessory will be removed and ignored from HomeKit. |
+| `pollInterval` | `number` | - | An interval (in seconds) in which this device will refresh with Ecovacs. Set to 0 to disable, otherwise must be 30 or more. |
+| `hideMotionSensor` | `boolean` | - | If true, the motion sensor for device alerts will be hidden. |
+| `motionDuration` | `number` | - | The length of time (in seconds) that the motion detector will be activated if your Deebot sends a message, needs help or has low battery (if enabled below). The message is viewable in the log. Must be 1 or more. |
+| `lowBattThreshold` | `number` | - | The battery percentage at which the plugin should display a low battery status. Leave blank to match the Deebot default of 15%. Must be 1 or more. |
+| `showMotionLowBatt` | `boolean` | - | If true, the motion sensor will activate when the Deebot's battery reaches the low battery threshold. |
+| `showBattHumidity` | `boolean` | - | If true, a humidity sensor showing the battery percentage will be shown. |
+| `showAirDryingSwitch` | `string` | - | Show Air Drying Switch |
+| `supportTrueDetect` | `boolean` | - | Support TrueDetect |
+| `areaType1 ... areaType15` | `string` | - | Area Type |
+| `spotAreaIDs1 ... spotAreaIDs15` | `string` | - | Enter a spot area ID or multiple IDs separated by a comma. |
+| `customAreaCoordinates1 ... customAreaCoordinates15` | `string` | - | Enter custom area coordinates in the format 'x1,y1,x2,y2' (decimals separated by '.' and without the inverted comma). |
+| `areaNote1 ... areaNote15` | `string` | - | Enter a note for this predefined area. |
