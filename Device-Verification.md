@@ -13,9 +13,11 @@ Some Ecovacs accounts now require a one-time **device verification** step before
 3. Ecovacs emails the code to your account's email address
 4. Enter the code into the plugin's **Verification Code** setting and restart Homebridge
 5. The plugin logs in, submits the code, and completes the login - you will see a success message
-6. After that, your device stays trusted - future restarts log in normally, and you can remove the code from the setting
+6. After that, the plugin **saves its login session** (from plugin v8.1.2), so future restarts skip the login entirely - no new codes, no new emails - and you can remove the code from the setting
 
-The plugin deliberately does **not** request a new code while one is saved in the setting, so restarting Homebridge to apply the setting does not invalidate the code you were emailed.
+The plugin deliberately does **not** request a new code while one is saved in the setting, so restarting Homebridge to apply the setting does not invalidate the code you were emailed. A code that has already been used is recognised and never resubmitted.
+
+If Ecovacs eventually expires the saved session (typically after several days), the plugin logs in freshly - and if Ecovacs asks for verification again at that point, the same email-code steps repeat once.
 
 ## The verification email
 
