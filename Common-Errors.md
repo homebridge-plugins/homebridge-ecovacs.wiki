@@ -19,6 +19,7 @@ If the plugin cannot log in:
 - Check your username (email) and password are correct
 - Check the **Country Code** in the plugin settings matches the country your Ecovacs account is registered in - see [[Country Codes]]
 - If you have a Yeedi account, enable the **Use Yeedi** option (`useYeedi`) instead of using Ecovacs credentials
+- If the log mentions error `1013` or says Ecovacs requires this device to be verified, see [[Device Verification]]
 
 Since v8.0.1, the plugin retries the login automatically on temporary network failures, so a brief internet outage at startup should no longer disable the plugin.
 

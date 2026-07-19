@@ -10,6 +10,7 @@
 * [[Predefined Areas]]
 
 **Help/About**
+* [[Device Verification]]
 * [[Common Errors]]
 * [Support Request](https://github.com/homebridge-plugins/homebridge-ecovacs/issues/new/choose)
 * [Changelog](https://github.com/homebridge-plugins/homebridge-ecovacs/blob/latest/CHANGELOG.md)
