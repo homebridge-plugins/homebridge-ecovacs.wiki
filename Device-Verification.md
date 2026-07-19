@@ -45,6 +45,14 @@ If the code you entered is invalid or has expired, the plugin automatically requ
 
 ## I use the Stable library - what do I do?
 
+On the Stable library, this problem shows up in the log as:
+
+```
+Failure code 1013: Please update to the latest version to continue.
+```
+
+The "update to the latest version" wording is Ecovacs' own generic message and is misleading - no update fixes it; your account simply needs the verification step. From plugin v8.1.0 the log explains this and points to this page.
+
 The Stable (0.x) library has no support for the verification step, so it cannot complete a `1013` login by itself. But verification is tied to your account and the plugin's identity - not to the library - so you can verify once via the Alpha library and then switch back:
 
 1. In the plugin settings, change **Library Version** to **Alpha** and restart Homebridge
