@@ -24,7 +24,6 @@ Add the following to your configuration file inside the `platforms` array.
 | Setting | Type | Default | Explanation |
 | --- | :---: | :---: | --- |
 | `useYeedi` | `boolean` | - | Enable this for Yeedi login instead of Ecovacs. |
-| `library` | `string` | `stable` | Which version of the ecovacs-deebot library the plugin uses. The stable version supports some older devices that the alpha has dropped; the alpha version supports some newer devices. Leave on stable unless a device of yours is missing. |
 | `verificationCode` | `string` | - | Only needed when the plugin log asks for it: enter the verification code that Ecovacs emails to your account address, then restart Homebridge. The email comes from 'ECOVACS Robotics' (noreply@support.ecovacs.com), mentions a login on a new mobile device (that device is this plugin), and may land in your spam folder. Codes expire after 24 hours. [Read more →](https://github.com/homebridge-plugins/homebridge-ecovacs/wiki/Device-Verification) |
 | `disableDeviceLogging` | `boolean` | - | Global logging setting for accessory status changes. If true then accessory status changes will not be logged. |
 

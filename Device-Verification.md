@@ -4,7 +4,7 @@ Some Ecovacs accounts now require a one-time **device verification** step before
 
 - Only if the plugin log shows a message saying Ecovacs requires this device to be verified (error `1013`)
 - Most accounts never see this - if your plugin logs in normally, there is nothing to do
-- From plugin v8.1.0 the verification is handled automatically, whichever library version the plugin is set to use - all you do is copy the code from the email into the settings
+- From plugin v8.1.0 the verification is handled automatically - all you do is copy the code from the email into the settings
 
 ## How it works
 
@@ -53,6 +53,6 @@ Failure code 1013: Please update to the latest version to continue.
 
 No update fixes this; your account simply needs the one-time verification step. From plugin v8.1.0 the log explains this and walks you through it (on older plugin versions the raw message above is all you get - update the plugin).
 
-## How does this work with the Stable library?
+## How does it work under the hood?
 
-Only the newer Alpha version of the underlying library can talk to Ecovacs' verification endpoints. When the plugin is set to the Stable library (the default) and hits error `1013`, it quietly borrows the Alpha library just for the verification step - your account and the plugin's device identity are the same either way - and then carries on with the Stable library as normal. You do not need to change any settings.
+The plugin runs on the stable version of the underlying ecovacs-deebot library, but only the newer alpha version can talk to Ecovacs' verification endpoints. So when the login hits error `1013`, the plugin quietly borrows the alpha library just for the verification step - the account and the plugin's device identity are the same either way - and then carries on as normal. There are no settings to change; the only thing you ever enter is the code from the email.
