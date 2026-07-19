@@ -4,7 +4,7 @@ Some Ecovacs accounts now require a one-time **device verification** step before
 
 - Only if the plugin log shows a message saying Ecovacs requires this device to be verified (error `1013`)
 - Most accounts never see this - if your plugin logs in normally, there is nothing to do
-- Verification is only supported when the plugin's **Library Version** setting is set to **Alpha** (plugin v8.1.0 or later) - see below if you normally use the Stable library
+- From plugin v8.1.0 the verification is handled automatically, whichever library version the plugin is set to use - all you do is copy the code from the email into the settings
 
 ## How it works
 
@@ -43,20 +43,16 @@ The email looks like this:
 
 If the code you entered is invalid or has expired, the plugin automatically requests **one** fresh code and tells you in the log. Update the **Verification Code** setting with the new code from your email and restart Homebridge again.
 
-## I use the Stable library - what do I do?
+## What error will I see before the plugin handles it?
 
-On the Stable library, this problem shows up in the log as:
+Ecovacs' own message for this error is misleading - it says:
 
 ```
 Failure code 1013: Please update to the latest version to continue.
 ```
 
-The "update to the latest version" wording is Ecovacs' own generic message and is misleading - no update fixes it; your account simply needs the verification step. From plugin v8.1.0 the log explains this and points to this page.
+No update fixes this; your account simply needs the one-time verification step. From plugin v8.1.0 the log explains this and walks you through it (on older plugin versions the raw message above is all you get - update the plugin).
 
-The Stable (0.x) library has no support for the verification step, so it cannot complete a `1013` login by itself. But verification is tied to your account and the plugin's identity - not to the library - so you can verify once via the Alpha library and then switch back:
+## How does this work with the Stable library?
 
-1. In the plugin settings, change **Library Version** to **Alpha** and restart Homebridge
-2. Complete the verification steps above
-3. Change **Library Version** back to **Stable** and restart Homebridge
-
-While temporarily on the Alpha library, some older devices may not appear in HomeKit - this is harmless and they return when you switch back. Once verified, the Stable library logs in normally because Ecovacs now trusts the plugin.
+Only the newer Alpha version of the underlying library can talk to Ecovacs' verification endpoints. When the plugin is set to the Stable library (the default) and hits error `1013`, it quietly borrows the Alpha library just for the verification step - your account and the plugin's device identity are the same either way - and then carries on with the Stable library as normal. You do not need to change any settings.
