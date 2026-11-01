@@ -1,5 +1,7 @@
 ## Setting up Predefined Areas
 
+Predefined Areas are a HomeKit (non-Matter) feature. In Matter mode, rooms are read from the vacuum's map and picked in your smart home app instead - see [[Supported Devices]].
+
 This functionality requires the following prerequisites:
 
 * Your device must support mapping and different areas within the ECOVACS app.
@@ -14,7 +16,7 @@ This functionality requires the following prerequisites:
 
 ### Obtain Spot Area IDs
 
-The 'Spot Area IDs' are numbers which ECOVACS uses to determine a specific area (usually related to a single room) on the map. These can be obtained by putting the plugin in debug mode and inspecting the logs. You should see log entries such as:
+The 'Spot Area IDs' are numbers which ECOVACS uses to determine a specific area (usually related to a single room) on the map. These can be obtained by turning on **Homebridge Debug Mode** (Homebridge UI → Settings → Startup & Environment; a child bridge has its own Debug Mode in its child bridge settings) and inspecting the logs. You should see log entries such as:
 
 ```log
 [Deebot] [Device] MapSpotAreaInfo: {"mapID":"125160527","mapSpotAreaID":"13","mapSpotAreaName":"Bedroom","mapSpotAreaConnections":"12,8,","mapSpotAreaBoundaries":"875,2875;875,4825;...","mapSpotAreaSubType":"1"}.
@@ -43,7 +45,7 @@ Here,
 
 ### Obtain Custom Area Coordinates
 
-'Custom Area Coordinates' describe a custom area on the map. Use this predefined area type to clean only part of the room or rooms, that have not been recognized as separate rooms when the map was created initially (and you can't adjust it). The coordinates can be obtained by putting the plugin in debug mode, triggering a specific custom area cleaning and inspecting the logs. You should see log entries such as:
+'Custom Area Coordinates' describe a custom area on the map. Use this predefined area type to clean only part of the room or rooms, that have not been recognized as separate rooms when the map was created initially (and you can't adjust it). The coordinates can be obtained by turning on **Homebridge Debug Mode** (Homebridge UI → Settings → Startup & Environment; a child bridge has its own Debug Mode in its child bridge settings), triggering a specific custom area cleaning and inspecting the logs. You should see log entries such as:
 
 ```log
 [Deebot] [Device] CurrentCustomAreaValues: "-7380.000000,3884.000000,-842.000000,-2017.000000".
