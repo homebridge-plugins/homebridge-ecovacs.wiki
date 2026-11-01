@@ -40,7 +40,7 @@ Optional settings for your devices.
 | `label` | `string` | - | This setting has no effect except to help identify this device. |
 | `deviceId` | `string` | - | Ecovacs Device ID of the device these settings apply to, can be of format E2000000000000000000 or 11111111-aaaa-bbbb-2222-cccccccccccc. |
 | `ignoreDevice` | `boolean` | - | If true, this accessory will be removed and ignored from HomeKit. |
-| `pollInterval` | `number` | - | An interval (in seconds) in which this device will refresh with Ecovacs. Set to 0 to disable, otherwise must be 30 or more. |
+| `pollInterval` | `number` | - | An interval (in seconds) in which this device will refresh with Ecovacs. Set to 0 to disable, otherwise must be 30 or more. Matter vacuums refresh every 120 seconds unless you set a value here; the other accessory types do not refresh unless you set one. |
 | `hideMotionSensor` | `boolean` | - | If true, the motion sensor for device alerts will be hidden. |
 | `motionDuration` | `number` | - | The length of time (in seconds) that the motion detector will be activated if your Deebot sends a message, needs help or has low battery (if enabled below). The message is viewable in the log. Must be 1 or more. |
 | `lowBattThreshold` | `number` | - | The battery percentage at which the plugin should display a low battery status. Leave blank to match the Deebot default of 15%. Must be 1 or more. |
