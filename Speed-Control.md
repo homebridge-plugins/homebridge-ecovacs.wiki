@@ -1,3 +1,5 @@
+Speed Control is a HomeKit (non-Matter) feature. In Matter mode, pick the **Max Clean** clean mode in your smart home app instead - see [[Supported Devices]].
+
 This functionality requires the [Eve App ➚](https://www.evehome.com/en/eve-app) to initially set up.
 
 The plugin sets up an additional button for speed control which is only visible in the Eve App - you can then create scenes toggling this button which appear in the Home App:
