@@ -17,7 +17,7 @@ Some Ecovacs accounts now require a one-time **device verification** step before
 
 The plugin deliberately does **not** request a new code while one is saved in the setting, so restarting Homebridge to apply the setting does not invalidate the code you were emailed. A code that has already been used is recognised and never resubmitted.
 
-If Ecovacs eventually expires the saved session (typically after several days), the plugin logs in freshly - and if Ecovacs asks for verification again at that point, the same email-code steps repeat once.
+The saved session lasts about a week. While Homebridge is running, the plugin quietly renews it a day before it expires (from plugin v8.2.2), so you should not normally need another code. Only if Ecovacs rejects the saved session does the plugin log in freshly - and if Ecovacs asks for verification again at that point, the same email-code steps repeat once.
 
 ## The verification email
 
