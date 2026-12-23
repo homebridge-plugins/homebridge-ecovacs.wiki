@@ -4,7 +4,7 @@ Some Ecovacs accounts now require a one-time **device verification** step before
 
 - Only if the plugin log shows a message saying Ecovacs requires this device to be verified (error `1013`)
 - Most accounts never see this - if your plugin logs in normally, there is nothing to do
-- From plugin v8.1.0 the verification is handled automatically - all you do is copy the code from the email into the settings
+- You need plugin v8.5.0 or later. The plugin does the verification for you - all you do is copy the code from the email into the settings
 
 ## How it works
 
@@ -53,8 +53,8 @@ Ecovacs' own message for this error is misleading - it says:
 Failure code 1013: Please update to the latest version to continue.
 ```
 
-No update fixes this; your account simply needs the one-time verification step. From plugin v8.1.0 the log explains this and walks you through it (on older plugin versions the raw message above is all you get - update the plugin).
+Your account needs the one-time verification step. With plugin v8.5.0 or later, the log explains this and walks you through it. Older versions can no longer complete the verification and fail with `0003: Parameter error` - update the plugin.
 
 ## How does it work under the hood?
 
-The plugin runs on the stable version of the underlying ecovacs-deebot library, but only the newer alpha version can talk to Ecovacs' verification endpoints. So when the login hits error `1013`, the plugin quietly borrows the alpha library just for the verification step - the account and the plugin's device identity are the same either way - and then carries on as normal. There are no settings to change; the only thing you ever enter is the code from the email.
+The plugin runs on the stable version of the underlying ecovacs-deebot library, which cannot do this verification. So the plugin makes the verification requests itself, in the same way as the current Ecovacs app, and then carries on as normal. There are no settings to change; the only thing you ever enter is the code from the email.
