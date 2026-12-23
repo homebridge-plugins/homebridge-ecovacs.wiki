@@ -5,7 +5,7 @@ Predefined Areas are a HomeKit (non-Matter) feature. In Matter mode, rooms are r
 This functionality requires the following prerequisites:
 
 * Your device must support mapping and different areas within the ECOVACS app.
-* Device Settings must be configured with Label and Device ID (`deviceId`)
+* Device Settings must be configured with the Device ID (`deviceId`)
   * Deebot Device ID can be found by restarting homebridge and inspecting the log line with "initialised with id" for the "did" value.
 
 ```log
@@ -65,7 +65,7 @@ Here,
 
 ### Control Using Eve App
 
-Once the plugin has restarted (after editing the configuration), an extra button will appear within the accessory in the Eve app. You can use this to select a 'Custom Area' for the device to go to and clean. The button will show as value `0` (no area) and will revert back to `0` after a few seconds of choosing a number.
+Once the plugin has restarted (after editing the configuration), an extra button will appear within the accessory in the Eve app. You can use this to select a 'Predefined Area' for the device to go to and clean. The button will show as value `0` (no area) and will revert back to `0` after a few seconds of choosing a number.
 
 In the example on this page, setting this value to `3` would command the device to clean the Kitchen and the Hall.
 
