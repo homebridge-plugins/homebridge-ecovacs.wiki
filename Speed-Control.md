@@ -1,4 +1,4 @@
-Speed Control is a HomeKit (non-Matter) feature. In Matter mode, pick the **Max Clean** clean mode in your smart home app instead - see [[Supported Devices]].
+Speed Control is a HomeKit (non-Matter) feature. In Matter mode, pick the **Max** or **Max+** clean mode (**Max Clean** on older robots) in your smart home app instead - see [[Supported Devices]].
 
 This functionality requires the [Eve App ➚](https://www.evehome.com/en/eve-app) to initially set up.
 
