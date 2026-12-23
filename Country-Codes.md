@@ -242,7 +242,7 @@ A list of values for the `countryCode` configuration value can be seen below. If
 <tr><td>Uganda</td><td align="center"><code>UG</code></td></tr>
 <tr><td>Ukraine</td><td align="center"><code>UA</code></td></tr>
 <tr><td>United Arab Emirates</td><td align="center"><code>AE</code></td></tr>
-<tr><td>United Kingdom</td><td align="center"><code>UK</code></td></tr>
+<tr><td>United Kingdom</td><td align="center"><code>UK</code> or <code>GB</code></td></tr>
 <tr><td>United States</td><td align="center"><code>US</code></td></tr>
 <tr><td>Uruguay</td><td align="center"><code>UY</code></td></tr>
 <tr><td>Uzbekistan</td><td align="center"><code>UZ</code></td></tr>
